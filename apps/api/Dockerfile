@@ -1,5 +1,5 @@
 # Build stage
-FROM --platform=$BUILDPLATFORM node:26.12.1-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS builder
+FROM --platform=$BUILDPLATFORM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS builder
 
 WORKDIR /app
 
@@ -25,7 +25,7 @@ COPY apps/api ./apps/api
 RUN pnpm --filter @miwifi-webui/api build
 
 # Production runtime stage
-FROM node:26.12.1-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS runner
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runner
 
 LABEL org.opencontainers.image.title="miwifi-webui-api" \
       org.opencontainers.image.description="Self-hosted Xiaomi/Redmi router observability and AI investigation - Backend API" \
